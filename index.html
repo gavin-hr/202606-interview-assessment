@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>面試性向測驗｜工作風格與團隊互動評估</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --text: #242424;
+      --muted: #6b6b6b;
+      --line: #e4ded4;
+      --primary: #7a4f2a;
+      --primary-2: #a17444;
+      --soft: #efe3d1;
+      --danger: #9b3b30;
+      --ok: #3d6b4f;
+      --shadow: 0 18px 50px rgba(58, 42, 24, 0.12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(161,116,68,.18), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(122,79,42,.14), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 42px 18px;
+    }
+
+    .card {
+      background: rgba(255,255,255,.94);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      min-height: 900px;
+    }
+
+    .hero-main {
+      padding: 54px;
+    }
+
+    .hero-side {
+      background: linear-gradient(145deg, #7a4f2a, #bd8d53);
+      color: #fff;
+      padding: 48px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      color: var(--primary);
+      background: var(--soft);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.08;
+      margin: 24px 0 18px;
+      letter-spacing: -0.05em;
+    }
+
+    .lead {
+      color: #555;
+      font-size: 18px;
+      line-height: 1.8;
+      margin: 0 0 26px;
+    }
+
+    .notice {
+      background: #fbf7f0;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      color: #4e453b;
+      line-height: 1.7;
+      font-size: 15px;
+      margin: 24px 0;
+    }
+
+    .side-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .side-list {
+      display: grid;
+      gap: 14px;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .side-list div {
+      padding-left: 18px;
+      border-left: 3px solid rgba(255,255,255,.55);
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      padding: 15px 22px;
+      border-radius: 14px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(122,79,42,.25);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(122,79,42,.32);
+    }
+
+    .btn.secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--primary);
+      box-shadow: none;
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+
+    .quiz {
+      padding: 38px;
+      display: none;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      height: 10px;
+      background: #eee8de;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      border-radius: 999px;
+      transition: width .3s ease;
+    }
+
+    .q-count {
+      min-width: 96px;
+      text-align: right;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .question-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 32px;
+      background: #fffdf9;
+    }
+
+    .dimension {
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: .08em;
+      margin-bottom: 12px;
+    }
+
+    .question {
+      font-size: clamp(24px, 3.4vw, 36px);
+      line-height: 1.32;
+      letter-spacing: -0.03em;
+      margin-bottom: 28px;
+      font-weight: 900;
+    }
+
+    .scale {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .option {
+      padding: 18px 12px;
+      min-height: 124px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      text-align: center;
+      transition: .14s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .option:hover, .option.selected {
+      border-color: var(--primary-2);
+      background: #fbf4ea;
+      transform: translateY(-1px);
+    }
+
+    .num {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .label {
+      color: #4f4a44;
+      font-size: 14px;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .result {
+      display: none;
+      padding: 38px;
+    }
+
+    .result-head {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--soft);
+      color: var(--primary);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .type-title {
+      font-size: clamp(32px, 4.2vw, 48px);
+      margin: 0 0 12px;
+      letter-spacing: -0.05em;
+      line-height: 1.12;
+    }
+
+    .summary {
+      color: #555;
+      line-height: 1.8;
+      font-size: 17px;
+      margin: 0;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 28px 0;
+    }
+
+    .score-box {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      background: #fffdf9;
+    }
+
+    .score-title {
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .bar {
+      height: 10px;
+      background: #eee8de;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      border-radius: 999px;
+    }
+
+    .score-text {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .insight {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      background: #fff;
+    }
+
+    .insight h3 {
+      margin: 0 0 10px;
+      color: var(--primary);
+      font-size: 18px;
+    }
+
+    .insight ul {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.75;
+      color: #484848;
+    }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      max-width: 300px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .copy-area {
+      width: 100%;
+      min-height: 140px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 14px;
+      font-family: inherit;
+      resize: vertical;
+      display: none;
+    }
+
+    @media (max-width: 840px) {
+      .hero, .result-head {
+        grid-template-columns: 1fr;
+      }
+      .hero-main, .hero-side, .quiz, .result {
+        padding: 28px;
+      }
+      .scale, .score-grid, .insight-grid {
+        grid-template-columns: 1fr;
+      }
+      .option {
+        min-height: auto;
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        padding: 15px;
+      }
+      .q-count {
+        min-width: auto;
+      }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .btn, .result-actions, .copy-area { display: none !important; }
+      .card { box-shadow: none; border: none; }
+      .wrap { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section id="start" class="card hero">
+      <div class="hero-main">
+        <span class="eyebrow">INTERVIEW STYLE ASSESSMENT</span>
+        <h1>面試性向測驗</h1>
+        <p class="lead">
+          用 30 題快速評估候選人的工作風格、團隊互動、問題解決方式、壓力反應與職涯動機。
+          測驗結果適合用於面試前後討論，不作為單一錄用決策依據。
+        </p>
+        <div class="notice">
+          作答方式：每題請依照直覺選擇 1～5 分。<br>
+          1＝非常不像我，2＝有點不像我，3＝普通／看情境，4＝有點像我，5＝非常像我。
+        </div>
+        <button class="btn" onclick="startQuiz()">開始測驗</button>
+      </div>
+      <aside class="hero-side">
+        <div>
+          <div class="side-title">測驗包含六個面向</div>
+          <div class="side-list">
+            <div>結構與執行：能否把事情拆解、規劃並落地。</div>
+            <div>團隊協作：與他人合作、溝通與支持的方式。</div>
+            <div>問題解決：面對模糊或困難情境時的判斷。</div>
+            <div>彈性適應：面對變動、學習與新任務的反應。</div>
+            <div>壓力韌性：壓力下的穩定度與復原能力。</div>
+            <div>成長動機：主動學習、承擔與追求成就的傾向。</div>
+          </div>
+        </div>
+        <div style="opacity:.9; line-height:1.6; font-size:14px;">
+          建議環境：安靜、不中斷、約 6～8 分鐘完成。
+        </div>
+      </aside>
+    </section>
+
+    <section id="quiz" class="card quiz">
+      <div class="topbar">
+        <div class="progress-wrap"><div id="progress" class="progress"></div></div>
+        <div id="qCount" class="q-count">1 / 30</div>
+      </div>
+      <div class="question-card">
+        <div id="dimension" class="dimension"></div>
+        <div id="question" class="question"></div>
+        <div id="scale" class="scale"></div>
+      </div>
+      <div class="nav">
+        <button id="prevBtn" class="btn secondary" onclick="prevQuestion()">上一題</button>
+        <span class="hint">請依照實際工作中的常態反應作答。</span>
+        <button class="btn ghost" onclick="resetQuiz()">重新開始</button>
+      </div>
+    </section>
+
+    <section id="result" class="card result">
+      <div class="result-head">
+        <div>
+          <span class="badge">測驗結果</span>
+          <h2 id="typeTitle" class="type-title"></h2>
+          <p id="summary" class="summary"></p>
+        </div>
+        <canvas id="radar" width="320" height="320" aria-label="六面向雷達圖"></canvas>
+      </div>
+
+      <div id="scoreGrid" class="score-grid"></div>
+
+      <div class="insight-grid">
+        <div class="insight">
+          <h3>主要優勢</h3>
+          <ul id="strengths"></ul>
+        </div>
+        <div class="insight">
+          <h3>可能風險</h3>
+          <ul id="risks"></ul>
+        </div>
+        <div class="insight">
+          <h3>適合職務情境</h3>
+          <ul id="fit"></ul>
+        </div>
+        <div class="insight">
+          <h3>面試追問建議</h3>
+          <ul id="questions"></ul>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn" onclick="copyResult()">產生可複製報告</button>
+        <button class="btn secondary" onclick="window.print()">列印／另存 PDF</button>
+        <button class="btn ghost" onclick="resetQuiz()">重新測驗</button>
+      </div>
+      <textarea id="copyArea" class="copy-area" readonly></textarea>
+    </section>
+  </div>
+
+  <script>
+    const dimensions = {
+      execution: {
+        name: "結構與執行",
+        high: "能把目標拆成可執行步驟，重視紀律、追蹤與交付品質。",
+        low: "可能較依賴即興反應，面對需要長期追蹤的任務時需建立外部節奏。"
+      },
+      collaboration: {
+        name: "團隊協作",
+        high: "重視溝通、協調與他人感受，能促進團隊合作。",
+        low: "較偏個人判斷或獨立完成，需留意資訊同步與利害關係人管理。"
+      },
+      problem: {
+        name: "問題解決",
+        high: "能在資訊不完整時釐清問題、建立假設並推進解法。",
+        low: "遇到模糊問題時可能需要更多指引、資料或明確邊界。"
+      },
+      adaptability: {
+        name: "彈性適應",
+        high: "面對變化能快速調整，願意嘗試新方法與跨域學習。",
+        low: "偏好穩定與既有方法，面對快速變動時需要較多轉換時間。"
+      },
+      resilience: {
+        name: "壓力韌性",
+        high: "在壓力下仍能維持穩定，懂得復原與重新聚焦。",
+        low: "高壓環境下較容易受影響，需建立工作節奏與壓力緩衝機制。"
+      },
+      motivation: {
+        name: "成長動機",
+        high: "有主動學習、承擔責任與追求成果的傾向。",
+        low: "較重視穩定或明確回饋，職涯推進可能需要外部誘因。"
+      }
+    };
+
+    const questions = [
+      { d: "execution", text: "我習慣把目標拆解成具體步驟，再逐步完成。" },
+      { d: "collaboration", text: "在團隊合作中，我會主動確認彼此的期待與分工。" },
+      { d: "problem", text: "遇到不熟悉的問題時，我會先釐清問題本質，而不是急著找答案。" },
+      { d: "adaptability", text: "當工作方向臨時改變時，我通常能很快調整做法。" },
+      { d: "resilience", text: "即使工作壓力很大，我仍能維持基本穩定與判斷力。" },
+      { d: "motivation", text: "我會主動尋找能讓自己成長或承擔更多責任的機會。" },
+
+      { d: "execution", text: "我會定期追蹤進度，避免事情到最後一刻才發現問題。" },
+      { d: "collaboration", text: "即使我不同意別人的看法，也會先理解對方的立場。" },
+      { d: "problem", text: "我能從雜亂資訊中找出關鍵線索。" },
+      { d: "adaptability", text: "我願意學習新工具、新流程或新方法，即使一開始不熟悉。" },
+      { d: "resilience", text: "面對挫折時，我通常能整理情緒後重新行動。" },
+      { d: "motivation", text: "我希望自己的工作不只是完成任務，也能創造明確成果。" },
+
+      { d: "execution", text: "我不太喜歡訂計畫，通常想到什麼就先做什麼。", reverse: true },
+      { d: "collaboration", text: "我傾向自己完成事情，不太主動尋求他人協助或回饋。", reverse: true },
+      { d: "problem", text: "面對模糊問題時，我容易卡住，直到有人給我明確指示。", reverse: true },
+      { d: "adaptability", text: "我不太喜歡工作規則或方向突然改變。", reverse: true },
+      { d: "resilience", text: "壓力一大時，我的工作品質容易明顯下降。", reverse: true },
+      { d: "motivation", text: "如果沒有外部要求，我通常不會主動學習新東西。", reverse: true },
+
+      { d: "execution", text: "我在交付成果前，會檢查品質、細節與可能風險。" },
+      { d: "collaboration", text: "我能在團隊意見分歧時，協助大家回到共同目標。" },
+      { d: "problem", text: "我會把複雜問題拆成幾個可驗證的小問題。" },
+      { d: "adaptability", text: "我能在新環境中快速觀察規則，並找到自己的定位。" },
+      { d: "resilience", text: "我能分辨哪些壓力需要立即處理，哪些壓力可以暫時放下。" },
+      { d: "motivation", text: "我會主動設定比最低要求更高一點的標準。" },
+
+      { d: "execution", text: "當任務很多時，我能排出優先順序，而不是平均分散力氣。" },
+      { d: "collaboration", text: "我會主動分享資訊，讓相關的人不需要一直追問我。" },
+      { d: "problem", text: "我能接受先做出可行版本，再根據回饋修正。" },
+      { d: "adaptability", text: "面對跨部門或跨領域任務時，我不會排斥先從零開始理解。" },
+      { d: "resilience", text: "遇到批評或負面回饋時，我能從中找出可改善之處。" },
+      { d: "motivation", text: "我在工作中需要感受到挑戰，才會覺得有投入感。" }
+    ];
+
+    const scaleLabels = [
+      "非常不像我",
+      "有點不像我",
+      "普通／看情境",
+      "有點像我",
+      "非常像我"
+    ];
+
+    let current = 0;
+    let answers = Array(questions.length).fill(null);
+    let lastReportText = "";
+
+    function startQuiz() {
+      document.getElementById("start").style.display = "none";
+      document.getElementById("quiz").style.display = "block";
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      const q = questions[current];
+      document.getElementById("dimension").textContent = dimensions[q.d].name;
+      document.getElementById("question").textContent = q.text;
+      document.getElementById("qCount").textContent = `${current + 1} / ${questions.length}`;
+      document.getElementById("progress").style.width = `${((current + 1) / questions.length) * 100}%`;
+      document.getElementById("prevBtn").style.visibility = current === 0 ? "hidden" : "visible";
+
+      const scale = document.getElementById("scale");
+      scale.innerHTML = "";
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.createElement("button");
+        btn.className = "option" + (answers[current] === i ? " selected" : "");
+        btn.innerHTML = `<span class="num">${i}</span><span class="label">${scaleLabels[i-1]}</span>`;
+        btn.onclick = () => answer(i);
+        scale.appendChild(btn);
+      }
+    }
+
+    function answer(value) {
+      answers[current] = value;
+      if (current < questions.length - 1) {
+        current++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function prevQuestion() {
+      if (current > 0) {
+        current--;
+        renderQuestion();
+      }
+    }
+
+    function resetQuiz() {
+      current = 0;
+      answers = Array(questions.length).fill(null);
+      document.getElementById("start").style.display = "grid";
+      document.getElementById("quiz").style.display = "none";
+      document.getElementById("result").style.display = "none";
+      document.getElementById("copyArea").style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function calculateScores() {
+      const raw = {};
+      Object.keys(dimensions).forEach(k => raw[k] = []);
+      questions.forEach((q, idx) => {
+        const v = answers[idx];
+        const scored = q.reverse ? 6 - v : v;
+        raw[q.d].push(scored);
+      });
+      const scores = {};
+      Object.keys(raw).forEach(k => {
+        const avg = raw[k].reduce((a,b) => a+b, 0) / raw[k].length;
+        scores[k] = Math.round(avg * 20);
+      });
+      return scores;
+    }
+
+    function level(score) {
+      if (score >= 82) return "高";
+      if (score >= 66) return "中高";
+      if (score >= 46) return "中";
+      if (score >= 31) return "中低";
+      return "低";
+    }
+
+    function determineType(scores) {
+      const entries = Object.entries(scores).sort((a,b) => b[1] - a[1]);
+      const top = entries[0][0];
+      const second = entries[1][0];
+      const avg = Math.round(entries.reduce((sum, e) => sum + e[1], 0) / entries.length);
+
+      let title = "均衡整合型";
+      let summary = "整體表現較均衡，能依不同工作情境調整自己的行動方式。適合需要兼顧執行、協作與問題處理的職務，但仍建議從最高與最低面向觀察其實際工作條件。";
+
+      if (top === "execution" && scores.execution >= 75) {
+        title = "結構執行型";
+        summary = "此類型重視計畫、流程、進度與品質，通常能把抽象目標轉為可執行任務。適合需要穩定交付、制度化、專案追蹤與營運管理的職務。";
+      } else if (top === "collaboration" && scores.collaboration >= 75) {
+        title = "協作整合型";
+        summary = "此類型重視溝通、協調與關係品質，擅長在團隊中建立共識。適合跨部門合作、內外部利害關係人管理、服務導向與團隊支持型職務。";
+      } else if (top === "problem" && scores.problem >= 75) {
+        title = "分析解題型";
+        summary = "此類型習慣釐清問題、拆解資訊並尋找解法，面對模糊任務時較能保持理性。適合研究分析、產品規劃、流程改善、顧問與策略幕僚型職務。";
+      } else if (top === "adaptability" && scores.adaptability >= 75) {
+        title = "彈性開拓型";
+        summary = "此類型對變動、新任務與跨域學習接受度高，能在不確定環境中快速調整。適合新創、轉型、專案開發、跨部門推進與變革情境。";
+      } else if (top === "resilience" && scores.resilience >= 75) {
+        title = "穩定承壓型";
+        summary = "此類型在壓力下仍能維持基本穩定，具備復原與重新聚焦的能力。適合節奏快、責任重、需要承受高變動或高要求的工作場景。";
+      } else if (top === "motivation" && scores.motivation >= 75) {
+        title = "成長驅動型";
+        summary = "此類型有主動學習、追求成果與承擔挑戰的傾向。適合需要自我驅動、持續精進、目標導向與高成長曲線的職務。";
+      }
+
+      if (avg < 45) {
+        title = "穩定觀望型";
+        summary = "整體自評偏保守，可能較需要明確目標、穩定環境與外部支持。面試時應進一步確認其動機來源、工作節奏與在壓力下的實際行為案例。";
+      }
+
+      return { title, summary, top, second, avg };
+    }
+
+    function listItem(text) {
+      const li = document.createElement("li");
+      li.textContent = text;
+      return li;
+    }
+
+    function showResult() {
+      if (answers.some(v => v === null)) return;
+      const scores = calculateScores();
+      const type = determineType(scores);
+
+      document.getElementById("quiz").style.display = "none";
+      document.getElementById("result").style.display = "block";
+      document.getElementById("typeTitle").textContent = type.title;
+      document.getElementById("summary").textContent = type.summary;
+
+      const grid = document.getElementById("scoreGrid");
+      grid.innerHTML = "";
+      Object.keys(dimensions).forEach(k => {
+        const box = document.createElement("div");
+        box.className = "score-box";
+        box.innerHTML = `
+          <div class="score-title">${dimensions[k].name}｜${scores[k]} 分｜${level(scores[k])}</div>
+          <div class="bar"><div class="fill" style="width:${scores[k]}%"></div></div>
+          <div class="score-text">${scores[k] >= 66 ? dimensions[k].high : dimensions[k].low}</div>
+        `;
+        grid.appendChild(box);
+      });
+
+      const sorted = Object.entries(scores).sort((a,b) => b[1] - a[1]);
+      const high = sorted.slice(0,2).map(e => e[0]);
+      const low = sorted.slice(-2).map(e => e[0]);
+
+      const strengthsMap = {
+        execution: "能把目標轉換為具體行動，適合承接需要進度控管與品質要求的任務。",
+        collaboration: "具備協調與共識形成傾向，較容易在團隊中建立合作基礎。",
+        problem: "具備拆解問題與釐清關鍵的傾向，適合處理複雜或模糊任務。",
+        adaptability: "對變化與新任務接受度高，適合變動快速或需要跨域學習的環境。",
+        resilience: "面對壓力時較能維持穩定，適合承擔節奏快或責任較重的工作。",
+        motivation: "具備主動學習與追求成果的傾向，適合有成長空間與挑戰性的職務。"
+      };
+
+      const risksMap = {
+        execution: "若結構與執行分數偏低，需留意其是否需要更明確的目標、節點與追蹤機制。",
+        collaboration: "若團隊協作分數偏低，需確認其在跨部門溝通、衝突處理與資訊同步上的實際表現。",
+        problem: "若問題解決分數偏低，需確認其面對模糊問題時是否能主動釐清，而非等待指令。",
+        adaptability: "若彈性適應分數偏低，需留意其在快速變動、組織調整或新工具導入時的接受度。",
+        resilience: "若壓力韌性分數偏低，需了解其高壓情境下的工作品質、情緒管理與復原方式。",
+        motivation: "若成長動機分數偏低，需確認職務誘因、學習意願與長期投入度是否匹配。"
+      };
+
+      const fitMap = {
+        execution: "制度建置、營運管理、專案管理、流程改善、內控與品質要求高的職務。",
+        collaboration: "HR、PM、業務支援、客服管理、跨部門協調、內外部利害關係人管理。",
+        problem: "策略幕僚、顧問、產品規劃、資料分析、流程診斷、改善專案。",
+        adaptability: "新創、轉型、變革管理、新產品開發、跨域專案、快速擴張團隊。",
+        resilience: "高壓專案、危機處理、主管職、營運前線、需要穩定承擔責任的角色。",
+        motivation: "高成長職務、儲備主管、業務開發、創新專案、需要自我驅動的角色。"
+      };
+
+      const questionMap = {
+        execution: "請分享一次你把模糊目標拆成計畫並完成交付的經驗。",
+        collaboration: "請分享一次你處理團隊意見分歧或跨部門溝通困難的案例。",
+        problem: "請分享一次你面對資訊不足的問題時，如何判斷並推進解法。",
+        adaptability: "請分享一次工作方向突然改變時，你如何調整自己的做法。",
+        resilience: "請分享一次你在高壓或挫折情境下，如何維持工作品質。",
+        motivation: "請分享一個你主動學習或主動承擔挑戰的例子。"
+      };
+
+      const strengths = document.getElementById("strengths");
+      const risks = document.getElementById("risks");
+      const fit = document.getElementById("fit");
+      const questionsEl = document.getElementById("questions");
+      strengths.innerHTML = "";
+      risks.innerHTML = "";
+      fit.innerHTML = "";
+      questionsEl.innerHTML = "";
+
+      high.forEach(k => strengths.appendChild(listItem(strengthsMap[k])));
+      low.forEach(k => risks.appendChild(listItem(risksMap[k])));
+      high.forEach(k => fit.appendChild(listItem(fitMap[k])));
+      [type.top, type.second, low[0]].filter((v,i,a) => a.indexOf(v) === i).forEach(k => questionsEl.appendChild(listItem(questionMap[k])));
+
+      drawRadar(scores);
+      buildReportText(scores, type, high, low);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function drawRadar(scores) {
+      const canvas = document.getElementById("radar");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width, h = canvas.height;
+      const cx = w / 2, cy = h / 2;
+      const r = 105;
+      const keys = Object.keys(dimensions);
+      ctx.clearRect(0,0,w,h);
+      ctx.font = "13px Microsoft JhengHei, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (let ring = 1; ring <= 5; ring++) {
+        ctx.beginPath();
+        keys.forEach((k, i) => {
+          const angle = -Math.PI/2 + i * Math.PI * 2 / keys.length;
+          const rr = r * ring / 5;
+          const x = cx + Math.cos(angle) * rr;
+          const y = cy + Math.sin(angle) * rr;
+          if (i === 0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        });
+        ctx.closePath();
+        ctx.strokeStyle = "#e4ded4";
+        ctx.stroke();
+      }
+
+      keys.forEach((k, i) => {
+        const angle = -Math.PI/2 + i * Math.PI * 2 / keys.length;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(angle)*r, cy + Math.sin(angle)*r);
+        ctx.strokeStyle = "#eee8de";
+        ctx.stroke();
+
+        const lx = cx + Math.cos(angle) * (r + 34);
+        const ly = cy + Math.sin(angle) * (r + 30);
+        ctx.fillStyle = "#5a5148";
+        ctx.fillText(dimensions[k].name.slice(0,4), lx, ly);
+      });
+
+      ctx.beginPath();
+      keys.forEach((k, i) => {
+        const angle = -Math.PI/2 + i * Math.PI * 2 / keys.length;
+        const rr = r * scores[k] / 100;
+        const x = cx + Math.cos(angle) * rr;
+        const y = cy + Math.sin(angle) * rr;
+        if (i === 0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = "rgba(122,79,42,.22)";
+      ctx.fill();
+      ctx.strokeStyle = "#7a4f2a";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.lineWidth = 1;
+
+      keys.forEach((k, i) => {
+        const angle = -Math.PI/2 + i * Math.PI * 2 / keys.length;
+        const rr = r * scores[k] / 100;
+        const x = cx + Math.cos(angle) * rr;
+        const y = cy + Math.sin(angle) * rr;
+        ctx.beginPath();
+        ctx.arc(x,y,4,0,Math.PI*2);
+        ctx.fillStyle = "#7a4f2a";
+        ctx.fill();
+      });
+    }
+
+    function buildReportText(scores, type, high, low) {
+      const scoreLines = Object.keys(dimensions)
+        .map(k => `${dimensions[k].name}：${scores[k]} 分（${level(scores[k])}）`)
+        .join("\n");
+      lastReportText =
+`【面試性向測驗結果】
+
+類型：${type.title}
+
+摘要：
+${type.summary}
+
+六面向分數：
+${scoreLines}
+
+主要優勢：
+1. ${dimensions[high[0]].name}：${dimensions[high[0]].high}
+2. ${dimensions[high[1]].name}：${dimensions[high[1]].high}
+
+可能風險或面試確認點：
+1. ${dimensions[low[0]].name}：${dimensions[low[0]].low}
+2. ${dimensions[low[1]].name}：${dimensions[low[1]].low}
+
+提醒：
+本測驗不是醫療、臨床心理或正式錄用決策工具，僅供面試前後討論參考。`;
+    }
+
+    function copyResult() {
+      const area = document.getElementById("copyArea");
+      area.style.display = "block";
+      area.value = lastReportText;
+      area.focus();
+      area.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+    }
+  </script>
+</body>
+</html>
